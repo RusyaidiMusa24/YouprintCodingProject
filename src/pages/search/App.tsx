@@ -75,6 +75,7 @@ function App() {
   const results: JikanSearchEntry[] =
     data?.pages?.flatMap((p) => p?.data ?? []) ?? reduxResults;
 
+  // Check how many entries are leftover for skeleton
   const lastEntry = data?.pages?.at(-1)?.pagination;
   const leftoverEntries = lastEntry
     ? Math.min(

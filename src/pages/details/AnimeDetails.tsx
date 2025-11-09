@@ -69,9 +69,7 @@ export default function AnimeDetails() {
           ← Back to search
         </Link>
 
-        {/* Hero Section */}
         <div className="mb-8 grid items-start gap-6 md:grid-cols-[18rem_1fr]">
-          {/* Poster */}
           <div className="overflow-hidden rounded-xl shadow-lg">
             <img
               src={anime.images.jpg.large_image_url}
@@ -80,9 +78,7 @@ export default function AnimeDetails() {
             />
           </div>
 
-          {/* Title + optional trailer */}
           <div className="flex h-full flex-col gap-4">
-            {/* Title */}
             <div>
               <h1 className="text-4xl font-bold md:text-5xl">
                 {anime.title_english || anime.title}
@@ -97,7 +93,6 @@ export default function AnimeDetails() {
               )}
             </div>
 
-            {/* Trailer (conditionally rendered) */}
             {anime.trailer?.embed_url ? (
               <div className="flex-1 overflow-hidden rounded-lg shadow-lg">
                 <iframe
@@ -122,7 +117,6 @@ export default function AnimeDetails() {
 function Stats({ anime }: { anime: JikanSearchEntry }) {
   return (
     <>
-      {/* Stats Section */}
       <div className="mb-6 flex flex-wrap gap-4 text-sm text-gray-300">
         <span>
           ⭐ Score: {anime.score ?? "N/A"} (by{" "}
@@ -133,7 +127,6 @@ function Stats({ anime }: { anime: JikanSearchEntry }) {
         <span>Favorites: {anime.favorites ?? "N/A"}</span>
       </div>
 
-      {/* Details Section */}
       <div className="grid grid-cols-1 gap-6 text-sm text-gray-300 md:grid-cols-2">
         <div className="flex flex-col gap-2">
           <span>Type: {anime.type}</span>
@@ -184,13 +177,11 @@ function Stats({ anime }: { anime: JikanSearchEntry }) {
         </div>
       </div>
 
-      {/* Synopsis */}
       <div className="mt-6 text-gray-200">
         <h3 className="mb-2 text-xl font-semibold">Synopsis</h3>
         <p>{anime.synopsis || "No synopsis available."}</p>
       </div>
 
-      {/* Background */}
       {anime.background && (
         <div className="mt-6 text-gray-300">
           <h3 className="mb-2 text-xl font-semibold">Background</h3>

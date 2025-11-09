@@ -66,7 +66,6 @@ export function AnimeList({
         </Link>
       ))}
 
-      {/* Inline skeletons for currently fetching next page */}
       {isFetchingNextPage &&
         Array.from({ length: leftoverEntries }).map((_, i) => (
           <AnimeCardSkeleton key={`next-${i}`} />
