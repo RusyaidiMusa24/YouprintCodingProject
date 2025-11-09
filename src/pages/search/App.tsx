@@ -5,20 +5,20 @@ import {
   type AppDispatch,
   useStoreSelector,
   useStoreDispatch,
-} from "./stores";
-import { setQuery, setResults } from "./stores/animeSearchSlice";
+} from "../../stores";
+import { setQuery, setResults } from "../../stores/animeSearchSlice";
 import { AnimeList } from "./AnimeList";
-import { fetchAnimeSearch, JIKAN_PAGINATION_LENGTH } from "./api/jikan";
-import type { JikanSearchEntry } from "./api/jikan.types";
-import { useDebounce } from "./hooks/useDebounce";
+import { fetchAnimeSearch, JIKAN_PAGINATION_LENGTH } from "../../api/jikan";
+import type { JikanSearchEntry } from "../../api/jikan.types";
+import { useDebounce } from "../../hooks/useDebounce";
 
 function App() {
   const dispatch = useStoreDispatch<AppDispatch>();
   const reduxQuery = useStoreSelector(
-    (state: RootState) => state.animeSearch.query
+    (state: RootState) => state.animeSearch.query,
   );
   const reduxResults = useStoreSelector(
-    (state: RootState) => state.animeSearch.results
+    (state: RootState) => state.animeSearch.results,
   );
 
   const [query, setQueryState] = useState(reduxQuery ?? "");
@@ -65,7 +65,7 @@ function App() {
           fetchNextPage();
         }
       },
-      { rootMargin: "200px" }
+      { rootMargin: "200px" },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -79,19 +79,19 @@ function App() {
   const leftoverEntries = lastEntry
     ? Math.min(
         JIKAN_PAGINATION_LENGTH,
-        lastEntry.items.total - lastEntry.items.count
+        lastEntry.items.total - lastEntry.items.count,
       )
     : JIKAN_PAGINATION_LENGTH;
 
   return (
-    <div className="min-h-screen w-full bg-gray-100 dark:bg-gray-900 text-white">
-      <div className="max-w-6xl mx-auto flex flex-col gap-4 p-4">
+    <div className="min-h-screen w-full bg-gray-100 text-white dark:bg-gray-900">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 p-4">
         <input
           type="text"
           placeholder="Search anime..."
           value={query}
           onChange={(e) => setQueryState(e.target.value)}
-          className="border border-gray-300 rounded-lg p-2 w-full text-white placeholder-gray-400 bg-gray-800"
+          className="w-full rounded-lg border border-gray-300 bg-gray-800 p-2 text-white placeholder-gray-400"
         />
         {isError && (
           <p className="text-red-500">Error: {(error as Error).message}</p>

@@ -1,7 +1,7 @@
 import { useParams, Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
-import { fetchAnimeById } from "./api/jikan";
-import type { JikanSearchEntry } from "./api/jikan.types";
+import { fetchAnimeById } from "../../api/jikan";
+import type { JikanSearchEntry } from "../../api/jikan.types";
 
 export default function AnimeDetails() {
   const { malId } = useParams<{ malId: string }>();
@@ -20,17 +20,17 @@ export default function AnimeDetails() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-900 flex flex-col items-center justify-center p-6">
-        <div className="w-16 h-16 border-4 border-gray-700 border-t-blue-500 rounded-full animate-spin mb-6"></div>
+      <div className="flex min-h-screen flex-col items-center justify-center bg-gray-900 p-6">
+        <div className="mb-6 h-16 w-16 animate-spin rounded-full border-4 border-gray-700 border-t-blue-500"></div>
       </div>
     );
   }
 
   if (isError) {
     return (
-      <div className="min-h-screen bg-gray-900 flex flex-col items-center justify-center p-6">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-gray-900 p-6">
         <svg
-          className="w-16 h-16 text-red-500 mb-6 animate-bounce"
+          className="mb-6 h-16 w-16 animate-bounce text-red-500"
           fill="none"
           stroke="currentColor"
           strokeWidth={2}
@@ -42,10 +42,10 @@ export default function AnimeDetails() {
             d="M12 9v2m0 4h.01M12 3C7.031 3 3 7.031 3 12s4.031 9 9 9 9-4.031 9-9-4.031-9-9-9z"
           />
         </svg>
-        <p className="text-red-500 text-lg font-semibold text-center">
+        <p className="text-center text-lg font-semibold text-red-500">
           Oops! Something went wrong.
         </p>
-        <p className="text-gray-400 mt-2 text-center">
+        <p className="mt-2 text-center text-gray-400">
           {(error as Error).message}
         </p>
       </div>
@@ -55,38 +55,38 @@ export default function AnimeDetails() {
   if (!anime) return null;
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white p-6 flex justify-center">
+    <div className="flex min-h-screen justify-center bg-gray-900 p-6 text-white">
       <div className="w-full max-w-6xl">
         <Link
           to="/"
-          className="text-blue-400 hover:underline mb-4 inline-block"
+          className="mb-4 inline-block text-blue-400 hover:underline"
         >
           ← Back to search
         </Link>
 
         {/* Hero Section */}
-        <div className="grid md:grid-cols-[18rem_1fr] gap-6 mb-8 items-start">
+        <div className="mb-8 grid items-start gap-6 md:grid-cols-[18rem_1fr]">
           {/* Poster */}
-          <div className="rounded-xl overflow-hidden shadow-lg">
+          <div className="overflow-hidden rounded-xl shadow-lg">
             <img
               src={anime.images.jpg.large_image_url}
               alt={anime.title}
-              className="w-full h-full object-cover"
+              className="h-full w-full object-cover"
             />
           </div>
 
           {/* Title + optional trailer */}
-          <div className="flex flex-col gap-4 h-full">
+          <div className="flex h-full flex-col gap-4">
             {/* Title */}
             <div>
-              <h1 className="text-4xl md:text-5xl font-bold">
+              <h1 className="text-4xl font-bold md:text-5xl">
                 {anime.title_english || anime.title}
               </h1>
               <h2 className="text-xl text-gray-400 italic">
                 {anime.title_japanese}
               </h2>
               {anime.title_synonyms.length > 0 && (
-                <p className="text-gray-400 text-sm">
+                <p className="text-sm text-gray-400">
                   Also known as: {anime.title_synonyms.join(", ")}
                 </p>
               )}
@@ -94,13 +94,13 @@ export default function AnimeDetails() {
 
             {/* Trailer (conditionally rendered) */}
             {anime.trailer?.embed_url ? (
-              <div className="flex-1 rounded-lg overflow-hidden shadow-lg">
+              <div className="flex-1 overflow-hidden rounded-lg shadow-lg">
                 <iframe
                   src={anime.trailer.embed_url}
                   title="Anime Trailer"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
-                  className="w-full h-full"
+                  className="h-full w-full"
                 />
               </div>
             ) : (
@@ -118,7 +118,7 @@ function Stats({ anime }: { anime: JikanSearchEntry }) {
   return (
     <>
       {/* Stats Section */}
-      <div className="flex flex-wrap gap-4 text-sm text-gray-300 mb-6">
+      <div className="mb-6 flex flex-wrap gap-4 text-sm text-gray-300">
         <span>
           ⭐ Score: {anime.score ?? "N/A"} (by{" "}
           {anime.scored_by?.toLocaleString()})
@@ -129,7 +129,7 @@ function Stats({ anime }: { anime: JikanSearchEntry }) {
       </div>
 
       {/* Details Section */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-gray-300 text-sm">
+      <div className="grid grid-cols-1 gap-6 text-sm text-gray-300 md:grid-cols-2">
         <div className="flex flex-col gap-2">
           <span>Type: {anime.type}</span>
           <span>Source: {anime.source}</span>
@@ -181,14 +181,14 @@ function Stats({ anime }: { anime: JikanSearchEntry }) {
 
       {/* Synopsis */}
       <div className="mt-6 text-gray-200">
-        <h3 className="text-xl font-semibold mb-2">Synopsis</h3>
+        <h3 className="mb-2 text-xl font-semibold">Synopsis</h3>
         <p>{anime.synopsis || "No synopsis available."}</p>
       </div>
 
       {/* Background */}
       {anime.background && (
         <div className="mt-6 text-gray-300">
-          <h3 className="text-xl font-semibold mb-2">Background</h3>
+          <h3 className="mb-2 text-xl font-semibold">Background</h3>
           <p>{anime.background}</p>
         </div>
       )}
