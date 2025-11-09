@@ -1,11 +1,11 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { Provider } from "react-redux";
 import { BrowserRouter, Route, Routes } from "react-router";
 import "./index.css";
-import App from "./pages/search/App";
 import AnimeDetails from "./pages/details/AnimeDetails";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Provider } from "react-redux";
+import App from "./pages/search/App";
 import { store } from "./stores";
 
 const queryClient = new QueryClient();

@@ -42,7 +42,7 @@ export function AnimeList({
         <Link
           key={anime.mal_id}
           to={`/anime/${anime.mal_id}`}
-          className="flex flex-col overflow-hidden rounded-2xl bg-white shadow transition-shadow duration-200 hover:shadow-lg dark:bg-gray-800"
+          className="flex flex-col overflow-hidden rounded-2xl bg-white shadow transition duration-200 hover:scale-105 hover:shadow-lg dark:bg-gray-800 hover:dark:bg-gray-700"
         >
           <img
             src={

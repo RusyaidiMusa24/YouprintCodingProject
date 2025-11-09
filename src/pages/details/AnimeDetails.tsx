@@ -20,8 +20,10 @@ export default function AnimeDetails() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-gray-900 p-6">
-        <div className="mb-6 h-16 w-16 animate-spin rounded-full border-4 border-gray-700 border-t-blue-500"></div>
+      <div>
+        <div className="flex min-h-screen flex-col items-center justify-center bg-gray-900 p-6">
+          <div className="mb-6 h-16 w-16 animate-spin rounded-full border-4 border-gray-700 border-t-blue-500"></div>
+        </div>
       </div>
     );
   }
@@ -56,7 +58,10 @@ export default function AnimeDetails() {
 
   return (
     <div className="flex min-h-screen justify-center bg-gray-900 p-6 text-white">
-      <div className="w-full max-w-6xl">
+      <div
+        className="animate-in fade-in w-full max-w-6xl duration-300"
+        key={malId}
+      >
         <Link
           to="/"
           className="mb-4 inline-block text-blue-400 hover:underline"
@@ -82,7 +87,7 @@ export default function AnimeDetails() {
               <h1 className="text-4xl font-bold md:text-5xl">
                 {anime.title_english || anime.title}
               </h1>
-              <h2 className="text-xl text-gray-400 italic">
+              <h2 className="py-2 text-xl text-gray-400 italic">
                 {anime.title_japanese}
               </h2>
               {anime.title_synonyms.length > 0 && (
